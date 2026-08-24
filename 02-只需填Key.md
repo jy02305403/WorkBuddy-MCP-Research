@@ -4,6 +4,41 @@
 
 有 MCP URL，原文认证方式为 Token / API Key / Bearer 等。Cursor 能加载该 MCP，调用前要维护密钥。不是纯 Token 连接器。
 
+## 已验证示例
+
+### `github-remote`（采用）
+
+连接方式：只需填 Key。明细见 [`github-remote`](#github-remote)。
+
+- 本章只需填 Key 示例。与 `github` 同一 URL；OAuth/DCR 走不通，Header 里带 Bearer PAT 可以。
+- 扫描产物的 Cursor 片段没有 Authorization（WorkBuddy 原文为空）。验证时写成 `Authorization: Bearer ${env:GITHUB_PAT}`。
+- Cursor `ready`，44 个业务工具（另有 `mcp_auth`）；只读 `get_me` 成功，返回已认证用户的 login 与公开资料摘要。不要调用 `create_*` / `delete_file` / `push_files`。
+
+与 `github` 同一 URL `https://api.githubcopilot.com/mcp/`，不能同时配。PAT 放在 Windows 用户环境变量 `GITHUB_PAT`，改完后要完全重启 Cursor。
+
+| 检查 | 结果 |
+|---|---|
+| Cursor | `project-0-workbuddy-mcp-audit-github-remote` 状态 `ready` |
+| `tools/list` | 44 个业务工具（另有 `mcp_auth`），含 `get_me`、`search_repositories`、`list_issues` 等 |
+| 只读调用 | `get_me` 成功，返回已认证用户的 login 与公开资料摘要 |
+
+不要用 `create_*` / `delete_file` / `push_files` / `merge_pull_request` 当示例调用。
+
+**Cursor 片段**（验证期间写入项目 `.cursor/mcp.json`，验完已撤）
+
+```json
+{
+  "mcpServers": {
+    "github-remote": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${env:GITHUB_PAT}"
+      }
+    }
+  }
+}
+```
+
 | 连接器 ID | 名称 | 地址 | 认证方式 | 描述 |
 |---|---|---|---|---|
 | [bugly-token](#bugly-token) | Bugly 质量概览 | `https://bugly.tds.qq.com/mcp` | Bearer Token | 只需填 Key |
@@ -207,6 +242,32 @@
 - **翻译备注：**
   - 已丢弃空 headers.Authorization
   - 磁盘有 mcp.json，但不在官方 connectors.json 索引中
+- **验证记录：**
+  - 本章只需填 Key 示例。与 `github` 同一 URL；OAuth/DCR 走不通，Header 里带 Bearer PAT 可以。
+  - 扫描产物的 Cursor 片段没有 Authorization（WorkBuddy 原文为空）。验证时写成 `Authorization: Bearer ${env:GITHUB_PAT}`。
+  - Cursor `ready`，44 个业务工具（另有 `mcp_auth`）；只读 `get_me` 成功，返回已认证用户的 login 与公开资料摘要。不要调用 `create_*` / `delete_file` / `push_files`。
+
+| 检查 | 结果 |
+|---|---|
+| Cursor | `project-0-workbuddy-mcp-audit-github-remote` 状态 `ready` |
+| `tools/list` | 44 个业务工具（另有 `mcp_auth`），含 `get_me`、`search_repositories`、`list_issues` 等 |
+| 只读调用 | `get_me` 成功，返回已认证用户的 login 与公开资料摘要 |
+
+**Cursor 片段**（验证期间写入项目 `.cursor/mcp.json`，验完已撤）
+
+```json
+{
+  "mcpServers": {
+    "github-remote": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${env:GITHUB_PAT}"
+      }
+    }
+  }
+}
+```
+
 
 **WorkBuddy 原文**
 
