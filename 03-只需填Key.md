@@ -4,6 +4,7 @@
 
 有 MCP URL，原文认证方式为 Token / API Key / Bearer 等。Cursor 能加载该 MCP，调用前要维护密钥。不是纯 Token 连接器。
 
+「标识」列是探活观测，不改三态。**可能是 WorkBuddy 伙伴**：DCR 错误点名 WorkBuddy，或拒绝 Cursor / 通用回调。**WorkBuddy 渠道 URL**：地址含 workbuddy 路径或查询参数。未标的为 `--`。
 
 | 连接器 ID | 名称 | 地址 | 认证方式 | 描述 | 验证 | 标识 |
 |---|---|---|---|---|---|---|
